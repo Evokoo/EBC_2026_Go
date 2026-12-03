@@ -72,9 +72,9 @@ func (h *Hand) Update() {
 
 	step := h.moves % h.positions
 	if h.direction == "CW" {
-		h.current = (h.current + step) % h.positions
+		h.current = ((h.current + step) % h.positions) / h.positions
 	} else {
-		h.current = (h.current - step + h.positions) % h.positions
+		h.current = ((h.current - step + h.positions) % h.positions) / h.positions
 	}
 
 	h.moves--
