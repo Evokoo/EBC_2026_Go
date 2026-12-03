@@ -1,5 +1,6 @@
 package quest14
-	
+
 func Solve(file string) int {
-	return 0
+	grid := parseInput(file)
+	return I(grid)
 }
