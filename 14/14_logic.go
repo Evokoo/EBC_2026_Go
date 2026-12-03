@@ -16,45 +16,29 @@ var DIRECTIONS = []Coordinate{
 }
 
 // ========================
-
 // I
-
 // ========================
-
 func I(grid Grid) int {
-
 	seen := make(utils.Set[Coordinate])
-
-	edges := make(utils.Set[Coordinate])
+	edges := 0
 
 	for y, line := range grid.layout {
-
 		for x, r := range line {
-
 			current := r
 
 			for _, dir := range DIRECTIONS {
-
 				next := Coordinate{dir.x + x, dir.y + y}
 
 				if (next.x < 0 || next.x >= grid.cols || next.y < 0 || next.y >= grid.rows || grid.layout[next.y][next.x] != current) && !seen.Has(next) {
-
-					edges.Add(next)
-
+					edges++
 				}
-
 			}
-
-			seen.Add(Coordinate{x, y})
-
 		}
-
 	}
 
-	fmt.Println(len(edges))
+	fmt.Println()
 
 	return 0
-
 }
 
 // ========================
