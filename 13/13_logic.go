@@ -48,8 +48,9 @@ func (d Dial) Update() (int, bool) {
 		occupied[hand.current]++
 	}
 
-	//Check for overlaps
 	fmt.Println(occupied)
+
+	//Check for overlaps
 	overlaps := 0
 	for _, count := range occupied {
 		if count > 1 {
@@ -72,9 +73,9 @@ func (h *Hand) Update() {
 
 	step := h.moves % h.positions
 	if h.direction == "CW" {
-		h.current = ((h.current + step) % h.positions) / h.positions
+		h.current = h.positions / ((h.current+step)%h.positions + 1)
 	} else {
-		h.current = ((h.current - step + h.positions) % h.positions) / h.positions
+		h.current = h.positions / ((h.current-step+h.positions)%h.positions + 1)
 	}
 
 	h.moves--
