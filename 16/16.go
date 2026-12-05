@@ -1,6 +1,14 @@
 package quest16
 
-func Solve(file string) int {
-	shelf := parseInput(file)
-	return I(shelf)
+func Solve(file string, part int) int {
+	shelf := parseInput(file, part)
+
+	switch part {
+	case 1:
+		return I(shelf)
+	case 2:
+		return II(shelf)
+	}
+
+	panic("Invalid quest part")
 }
