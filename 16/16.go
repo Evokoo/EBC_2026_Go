@@ -6,7 +6,7 @@ func Solve(file string, part int) int {
 	switch part {
 	case 1:
 		return I(shelf)
-	case 2:
+	case 2, 3:
 		return II(shelf)
 	}
 

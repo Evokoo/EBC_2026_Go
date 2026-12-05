@@ -36,7 +36,7 @@ func I(shelf []Shade) int {
 }
 
 // ========================
-// II
+// II && III
 // ========================
 
 func II(shelf []Shade) int {
@@ -81,6 +81,10 @@ func parseInput(file string, part int) []Shade {
 
 	if part == 2 {
 		data = strings.Repeat(data, 10)
+	}
+
+	if part == 3 {
+		data = strings.Repeat(data, 100)
 	}
 
 	var shelf []Shade

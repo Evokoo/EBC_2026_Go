@@ -15,11 +15,11 @@ type Test struct {
 }
 
 var tests = []Test{
-	// {part: 1, file: "inputs/example_I.txt", target: 26},
-	// {part: 1, file: "inputs/input_I.txt", target: 58},
+	{part: 1, file: "inputs/example_I.txt", target: 26},
+	{part: 1, file: "inputs/input_I.txt", target: 58},
 	{part: 2, file: "inputs/example_II.txt", target: 1053},
 	{part: 2, file: "inputs/input_II.txt", target: 24997153},
-	// {part: 3, file: "inputs/example_III.txt", target: -1},
+	{part: 3, file: "inputs/example_III.txt", target: 135154},
 	// {part: 3, file: "inputs/input_III.txt", target: -1},
 }
 
