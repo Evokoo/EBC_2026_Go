@@ -10,10 +10,6 @@ type Coordinate struct {
 	x, y int
 }
 
-var DIRECTIONS = []Coordinate{
-	{0, 1}, {1, 0}, {-1, 0}, {0, -1},
-}
-
 // ========================
 // I
 // ========================
