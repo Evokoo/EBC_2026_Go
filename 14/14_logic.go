@@ -1,7 +1,6 @@
 package quest14
 
 import (
-	"fmt"
 	"strings"
 
 	"github.com/Evokoo/EBC_2026_Go/utils"
@@ -19,26 +18,34 @@ var DIRECTIONS = []Coordinate{
 // I
 // ========================
 func I(grid Grid) int {
+	edges := (grid.cols + grid.rows) * 2
+
+	queue := []Coordinate{{0, 0}}
 	seen := make(utils.Set[Coordinate])
-	edges := 0
 
-	for y, line := range grid.layout {
-		for x, r := range line {
-			current := r
+	for len(queue) > 0 {
+		current := queue[0]
+		queue = queue[1:]
 
-			for _, dir := range DIRECTIONS {
-				next := Coordinate{dir.x + x, dir.y + y}
+		if seen.Has(current) {
+			continue
+		} else {
+			seen.Add(current)
+		}
 
-				if (next.x < 0 || next.x >= grid.cols || next.y < 0 || next.y >= grid.rows || grid.layout[next.y][next.x] != current) && !seen.Has(next) {
-					edges++
-				}
+		for _, dir := range []Coordinate{{0, 1}, {1, 0}} {
+			next := Coordinate{current.x + dir.x, current.y + dir.y}
+			if next.x < 0 || next.x >= grid.cols || next.y < 0 || next.y >= grid.rows {
+				continue
 			}
+			if grid.layout[current.y][current.x] != grid.layout[next.y][next.x] {
+				edges++
+			}
+			queue = append(queue, next)
 		}
 	}
 
-	fmt.Println()
-
-	return 0
+	return edges
 }
 
 // ========================
