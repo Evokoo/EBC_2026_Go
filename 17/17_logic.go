@@ -58,6 +58,41 @@ func I(field Field) int {
 }
 
 // ========================
+// II
+// ========================
+
+func II(field Field) int {
+
+	length := 0
+
+	for y, row := range field.grid {
+		for x, r := range row {
+			if r != '#' {
+				continue
+			}
+
+			edges := 4
+
+			for _, dir := range DIRECTIONS {
+				next := Coordinate{x + dir.x, y + dir.y}
+
+				if next.x < 0 || next.x >= field.cols || next.y < 0 || next.y >= field.rows {
+					continue
+				}
+
+				if field.grid[next.y][next.x] == '#' {
+					edges--
+				}
+			}
+
+			length += edges
+		}
+	}
+
+	return length
+}
+
+// ========================
 // PARSER
 // ========================
 
