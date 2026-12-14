@@ -17,26 +17,68 @@ func I(glass Glass) int {
 
 	for x := 0; x < glass.cols; x++ {
 		for y := 0; y < glass.rows; y++ {
-			colors[glass.Mix(x, y)]++
+			a := glass.layers[0][y][x]
+			b := glass.layers[1][y][x]
+
+			colors[glass.Mix(a, b)]++
 		}
 	}
 
-	values := make([]int, 0, len(colors))
-	for _, value := range colors {
-		values = append(values, value)
+	return glass.Score(colors)
+}
+
+// ========================
+// II
+// ========================
+
+func II(glass Glass) int {
+	best := 0
+
+	for _, permutation := range GeneratePermutations() {
+		colors := make(map[byte]int)
+
+		for x := 0; x < glass.cols; x++ {
+			for y := 0; y < glass.rows; y++ {
+				a := glass.layers[0][y][x]
+				b := permutation[glass.layers[1][y][x]]
+				colors[glass.Mix(a, b)]++
+			}
+		}
+
+		best = max(best, glass.Score(colors))
 	}
 
-	slices.SortFunc(values, func(a, b int) int {
-		return cmp.Compare(b, a)
-	})
+	return best
+}
 
-	result := 1
+func GeneratePermutations() []map[byte]byte {
+	keys := [4]byte{'1', '2', '3', '4'}
+	vals := [4]byte{'M', 'C', 'Y', 'K'}
+	perms := make([]map[byte]byte, 0, 24)
 
-	for i := 0; i < 3; i++ {
-		result *= values[i]
+	var gen func(k int)
+	gen = func(k int) {
+		if k == 1 {
+			m := make(map[byte]byte, 4)
+			for i := 0; i < 4; i++ {
+				m[keys[i]] = vals[i]
+			}
+			perms = append(perms, m)
+			return
+		}
+
+		for i := 0; i < k; i++ {
+			gen(k - 1)
+			if k%2 == 1 {
+				vals[0], vals[k-1] = vals[k-1], vals[0]
+			} else {
+				vals[i], vals[k-1] = vals[k-1], vals[i]
+			}
+		}
 	}
 
-	return result
+	gen(4)
+	return perms
 }
 
 // ========================
@@ -48,9 +90,7 @@ type Glass struct {
 	rows, cols int
 }
 
-func (g Glass) Mix(x, y int) byte {
-	a := g.layers[0][y][x]
-	b := g.layers[1][y][x]
+func (g Glass) Mix(a, b byte) byte {
 
 	if a == b {
 		return a
@@ -73,6 +113,24 @@ func (g Glass) Mix(x, y int) byte {
 	}
 
 	panic("Invalid combination")
+}
+func (g Glass) Score(colors map[byte]int) int {
+	values := make([]int, 0, len(colors))
+	for _, value := range colors {
+		values = append(values, value)
+	}
+
+	slices.SortFunc(values, func(a, b int) int {
+		return cmp.Compare(b, a)
+	})
+
+	result := 1
+
+	for i := 0; i < 3; i++ {
+		result *= values[i]
+	}
+
+	return result
 }
 
 func parseInput(file string) Glass {
