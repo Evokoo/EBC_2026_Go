@@ -20,7 +20,7 @@ var tests = []Test{
 	{part: 2, file: "inputs/example_II.txt", target: 205},
 	{part: 2, file: "inputs/input_II.txt", target: 2312330},
 	// {part: 3, file: "inputs/example_III.txt", target: -1},
-	// {part: 3, file: "inputs/input_III.txt", target: -1},
+	{part: 3, file: "inputs/input_III.txt", target: -1},
 }
 
 var _ = Describe("EBC_2026_Go - 18", func() {
