@@ -18,7 +18,7 @@ var tests = []Test{
 	{part: 1, file: "inputs/example_I.txt", target: 144},
 	{part: 1, file: "inputs/input_I.txt", target: 3105756},
 	{part: 2, file: "inputs/example_II.txt", target: 180},
-	{part: 2, file: "inputs/input_II.txt", target: -1},
+	{part: 2, file: "inputs/input_II.txt", target: 280522558575},
 	// {part: 3, file: "inputs/example_III.txt", target: -1},
 	// {part: 3, file: "inputs/input_III.txt", target: -1},
 }
