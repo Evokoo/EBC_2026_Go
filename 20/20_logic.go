@@ -8,19 +8,26 @@ import (
 )
 
 // ========================
-// I
+// I && II
 // ========================
 
-func I(equations []Equation) int {
+func I(equations []Equation, base int) int {
 	segments := 0
 
 	for _, equation := range equations {
-		if equation.IsValid() {
+		if equation.IsValid(base) {
 			segments += equation.segments
 		}
 	}
 
-	return segments
+	if base == 10 {
+		return segments
+	}
+
+	newBase := strconv.FormatInt(int64(segments), base)
+	result, _ := strconv.Atoi(newBase)
+
+	return result
 }
 
 // ========================
@@ -28,7 +35,20 @@ func I(equations []Equation) int {
 // ========================
 
 var SEGMENTS = map[rune]int{
-	'0': 6, '1': 2, '2': 5, '3': 5, '4': 4, '5': 5, '6': 6, '7': 3, '8': 7, '9': 6, '+': 2, '-': 1, '=': 2,
+	'0': 6,
+	'1': 2,
+	'2': 5,
+	'3': 5,
+	'4': 4,
+	'5': 5,
+	'6': 6,
+	'7': 3,
+	'8': 7,
+	'9': 6,
+	'A': 6,
+	'+': 2,
+	'-': 1,
+	'=': 2,
 }
 
 type Equation struct {
@@ -36,21 +56,22 @@ type Equation struct {
 	segments    int
 }
 
-func (e Equation) IsValid() bool {
-	solve := func(equation []string) int {
-		a, _ := strconv.Atoi(equation[0])
-		b, _ := strconv.Atoi(equation[2])
+func (e Equation) IsValid(base int) bool {
+	return EquationSolver(e.left, base) == EquationSolver(e.right, base)
+}
 
-		switch equation[1] {
-		case "+":
-			return a + b
-		case "-":
-			return a - b
-		default:
-			panic("Invalid Operator")
-		}
+func EquationSolver(equation []string, base int) int {
+	a, _ := strconv.ParseInt(equation[0], base, 0)
+	b, _ := strconv.ParseInt(equation[2], base, 0)
+
+	switch equation[1] {
+	case "+":
+		return int(a + b)
+	case "-":
+		return int(a - b)
+	default:
+		panic("Invalid Operator")
 	}
-	return solve(e.left) == solve(e.right)
 }
 
 func parseInput(file string) []Equation {

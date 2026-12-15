@@ -5,9 +5,9 @@ func Solve(file string, part int) int {
 
 	switch part {
 	case 1:
-		return I(equations)
+		return I(equations, 10)
 	case 2:
-		return 0
+		return I(equations, 11)
 	case 3:
 		return 0
 	}
